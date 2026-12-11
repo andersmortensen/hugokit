@@ -61,7 +61,7 @@ Enhver anden emoji må bruges frit i prosa, når den rammer noget præcist – m
 
 ### Scope og sikkerhed
 
-- Commit hele working tree, ikke kun de filer opgaven rørte – GitHub er backup, ikke code review
+- Arbejd på main i `~/Developer/hugokit-public`. Før første ændring: `git pull --ff-only` og `git status`. Commit kun dine egne filer (`git add -- ‹filstier›`, `git commit -m … -- ‹filstier›` – aldrig `git add -A`, en mappe eller en stash); andre sessioners filer bliver liggende. GitHub er backup, ikke code review (28/11 2026)
 - Navngiv rollback og vent på et ja før slet, overskriv, migrér, commit, push, deploy eller send
 - Commit og push kun når du bliver bedt om det
 - Gendan kendt-god tilstand først når din egen ændring regresserer
@@ -95,12 +95,13 @@ Enhver anden emoji må bruges frit i prosa, når den rammer noget præcist – m
 - Sidste task er altid verifikation
 - Følg med når Anders hopper i rækkefølgen – planen er ikke en kontrakt
 
-### Sandbox
+### Miljø
 
-- Agent-sandboxen er Linux og ikke Anders' Mac; oversæt altid mellem sandbox-stier og filværktøjernes stier
-- Kør aldrig git i dette repo fra en agent-sandbox, heller ikke `git status` – sandboxen efterlader en `.git/index.lock` den ikke kan fjerne igen
-- Skal noget committes: lever én copy-paste terminal-blok der starter med `rm -f .git/index.lock`
-- pip kræver `--break-system-packages`
+- På Anders' Mac (Claude Code, lokal Codex) virker git og builds direkte: read-only git frit, commit og push først efter et ja – og så udført direkte, ingen copy-paste-blok
+- I en Linux-sandbox (Cowork, cloud-agenter): oversæt altid mellem sandbox-stier og filværktøjernes stier
+- Kør aldrig git i dette repo fra en Linux-sandbox, heller ikke `git status` – sandboxen efterlader en `.git/index.lock` den ikke kan fjerne igen
+- Skal noget committes fra en sandbox: lever én copy-paste terminal-blok der starter med `rm -f .git/index.lock`
+- pip i en sandbox kræver `--break-system-packages`
 
 ### Projektet
 
